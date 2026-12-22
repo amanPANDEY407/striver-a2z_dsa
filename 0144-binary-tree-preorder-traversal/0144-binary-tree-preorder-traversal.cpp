@@ -12,15 +12,29 @@
 class Solution {
 public:
     vector<int> preorderTraversal(TreeNode* root) {
-        vector<int> ans;
-        preorder(root, ans);
-        return ans;
-    }
-private:
-    void preorder(TreeNode* root, vector<int>& ans){
-        if(root == nullptr) return;
-        ans.push_back(root->val);
-        preorder(root->left, ans);
-        preorder(root->right, ans);
+        vector<int> res;
+        TreeNode* curr = root;
+
+        while (curr) {
+            if (!curr->left) {
+                res.push_back(curr->val);
+                curr = curr->right;
+            } else {
+                TreeNode* rmost = curr->left;
+                while (rmost->right && rmost->right != curr) {
+                    rmost = rmost->right;
+                }
+
+                if (!rmost->right) {
+                    rmost->right = curr;
+                    res.push_back(curr->val);
+                    curr = curr->left;
+                } else {
+                    rmost->right = nullptr;
+                    curr = curr->right;
+                }
+            }
+        }
+        return res;
     }
 };
